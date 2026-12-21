@@ -64,3 +64,13 @@
 }
 
 /* .windows-close in screenshot.css */
+
+/* dash border transparent */
+#dash,  
+#dash .dash-background,  
+#dash .dash-item-container,  
+#dash .show-apps {  
+  background-color: transparent !important;  
+  border: none !important;  
+  box-shadow: none !important;  
+}
