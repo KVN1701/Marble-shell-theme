@@ -1,7 +1,7 @@
 /* Panel */
 
 #panel {
-	background-color: PANEL-BG-COLOR !important;
+	background-color: #000;
 	height: 34px;
 	font-size: 13px;
 	box-shadow: none;

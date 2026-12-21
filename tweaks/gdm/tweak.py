@@ -21,13 +21,20 @@ def apply_tweak(args, theme, colors):
         os.makedirs(destination_dir, exist_ok=True)
 
         gdm_image.copy_image(destination_dir)
+        
+        overlay = ""
+        if args.gdm_darken:
+            overlay = f"box-shadow: inset 0 0 0 9999px rgba(0,0,0,{args.gdm_darken/100});"
+        elif args.gdm_lighten:
+            overlay = f"box-shadow: inset 0 0 0 9999px rgba(255,255,255,{args.gdm_lighten/100});"
 
         theme += f"""
-            .login-dialog {{
+            #lockDialogGroup {{
                 background-image: url("{gdm_image.image_name}");
                 background-size: cover;
-                {f"box-shadow: inset 0 0 0 9999px rgba(0, 0, 0, {args.gdm_darken/100});" if args.gdm_darken else ""}
-                {f"box-shadow: inset 0 0 0 9999px rgba(255, 255, 255, {args.gdm_lighten/100});" if args.gdm_lighten else ""}
+                background-repeat: no-repeat;
+                background-position: center;
+                {overlay}
             }}
         """
 
@@ -60,7 +67,7 @@ class GDMImage:
 
     def _create_file(self):
         os.makedirs(self.destination_dir, exist_ok=True)
-        shutil.copyfile(self.path, self.destination_file)
+        subprocess.run(["magick", self.path, "+append", self.path, "-flatten", self.destination_file], check=True)
 
     def _magick_tweaks(self, blur: int = None):
         if not shutil.which("magick"):
