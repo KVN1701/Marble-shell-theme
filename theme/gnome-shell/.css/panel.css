@@ -48,8 +48,8 @@
 	/* DND / new messages icon */
 	color: PANEL-TXT-COLOR;
 	border-radius: 9px;
-	border: 1px solid PANEL-BTN-BORDER !important;
-	background-color: PANEL-BTN-COLOR;
+	border: none !important;
+	background-color: transparent;
 	box-shadow: none;
 }
 
@@ -57,7 +57,7 @@
 .panel-button:hover .clock,
 .panel-button:active,
 .panel-button:active .clock {
-	background-color: PANEL-BTN-HOVER;
+	background-color: rgba(40, 40, 40, 0.4);
 }
 
 /* workspaces indicator in activities button (45+) */
